@@ -15,15 +15,12 @@ npm init -y
 npm install express
 ```
 
-Hình minh họa khởi tạo dự án và cài đặt express trên Terminal:
 
 ### 2. Lệnh khởi chạy server
 Sau khi lưu mã nguồn bai02.js (mảng ít nhất 10 sản phẩm gồm mã, tên, giá, danh mục cùng các route /products, /products/:id, /search?name=..., /filter?maxPrice=... và xử lý không tìm thấy), chạy lệnh:
 ```
 C:\CD-CNTT18A\MyNodeJS\EXPRESS node bai02.js
 ```
-
-Hình minh họa chạy lệnh node bai02.js trên Terminal:
 
 ### 3. Kết quả cuối cùng trên trình duyệt (http://localhost:3000)
 /products: Hiển thị danh sách sản phẩm đầy đủ mã, tên, danh mục và giá, kèm ô tìm kiếm theo tên và lọc theo giá tối đa.
