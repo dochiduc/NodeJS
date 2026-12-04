@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | MVC Book Library</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0c0e13;
+      color: #f3f4f6;
+      padding: 28px 16px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .panel {
+      background: #141821;
+      border: 1px solid #283044;
+      border-radius: 14px;
+      padding: 26px;
+    }
+    h1 { font-size: 1.45rem; color: #fff; margin-bottom: 18px; }
+    .errors {
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      border-left: 4px solid #e11d48;
+      color: #fecdd3;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .errors ul { margin-left: 18px; margin-top: 6px; }
+    form { display: grid; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.9rem; font-weight: 600; }
+    input {
+      background: #0f131b;
+      color: #fff;
+      border: 1px solid #283044;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+    .actions { display: flex; gap: 10px; margin-top: 8px; }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-primary { background: #e11d48; color: #fff; }
+    .btn-ghost { background: #1b202d; color: #e5e7eb; border: 1px solid #283044; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <h1><%= title %></h1>
+
+      <% if (errors && errors.length > 0) { %>
+        <div class="errors">
+          <strong>Dữ liệu chưa hợp lệ:</strong>
+          <ul>
+            <% errors.forEach((err) => { %>
+              <li><%= err %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form action="<%= actionUrl %>" method="POST">
+        <div class="grid-2">
+          <div class="field">
+            <label for="code">Mã sách</label>
+            <input id="code" type="text" name="code" value="<%= book.code %>" required />
+          </div>
+          <div class="field">
+            <label for="year">Năm xuất bản</label>
+            <input id="year" type="number" name="year" value="<%= book.year %>" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="title">Tên sách</label>
+          <input id="title" type="text" name="title" value="<%= book.title %>" required />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="author">Tác giả</label>
+            <input id="author" type="text" name="author" value="<%= book.author %>" required />
+          </div>
+          <div class="field">
+            <label for="genre">Thể loại</label>
+            <input id="genre" type="text" name="genre" value="<%= book.genre %>" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="quantity">Số lượng</label>
+          <input id="quantity" type="number" min="0" name="quantity" value="<%= book.quantity %>" required />
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary"><%= mode === 'edit' ? 'Lưu cập nhật' : 'Thêm sách' %></button>
+          <a href="/books" class="btn btn-ghost">Hủy</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
