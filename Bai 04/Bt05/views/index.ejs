@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | MVC Book Library</title>
+  <style>
+    :root {
+      --bg: #0c0e13;
+      --card: #141821;
+      --card-soft: #1b202d;
+      --input: #0f131b;
+      --border: #283044;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --ok-text: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 16px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .top-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.55rem; color: #fff; }
+    .meta-sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      background: var(--card-soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: #fff; }
+    .btn-danger {
+      background: var(--accent-soft);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.4);
+    }
+    .btn-danger:hover { background: var(--accent); color: #fff; }
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: var(--card-soft);
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .search-bar input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--input);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+    }
+    .flash {
+      background: var(--ok-soft);
+      color: var(--ok-text);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead { background: var(--card-soft); }
+    th {
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #1e2433;
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+    .code-tag {
+      font-family: Consolas, Monaco, monospace;
+      background: var(--accent-soft);
+      color: #fda4af;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .book-link { color: #fff; font-weight: 600; text-decoration: none; }
+    .book-link:hover { color: #fb7185; text-decoration: underline; }
+    .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <div class="top-head">
+        <div>
+          <h1>Thư Viện Sách (Mô hình MVC)</h1>
+          <p class="meta-sub">Đang hiển thị <strong><%= books.length %></strong> đầu sách • Tổng số lượng: <strong><%= totalCopies %></strong> cuốn</p>
+        </div>
+        <a href="/books/new" class="btn btn-primary">+ Thêm sách mới</a>
+      </div>
+
+      <% if (message) { %>
+        <div class="flash"><%= message %></div>
+      <% } %>
+
+      <form class="search-bar" action="/books" method="GET">
+        <input
+          type="text"
+          name="q"
+          value="<%= keyword %>"
+          placeholder="Tìm theo mã, tên sách, tác giả hoặc thể loại..."
+        />
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        <% if (keyword) { %>
+          <a href="/books" class="btn btn-ghost">Xóa lọc</a>
+        <% } %>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Tên sách</th>
+              <th>Tác giả</th>
+              <th>Thể loại</th>
+              <th>Năm XB</th>
+              <th>Số lượng</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (books.length === 0) { %>
+              <tr>
+                <td colspan="7" style="text-align:center;color:#9ca3af;padding:24px;">
+                  Không tìm thấy quyển sách nào phù hợp.
+                </td>
+              </tr>
+            <% } else { %>
+              <% books.forEach((b) => { %>
+                <tr>
+                  <td><span class="code-tag"><%= b.code %></span></td>
+                  <td><a href="/books/<%= b.code %>" class="book-link"><%= b.title %></a></td>
+                  <td><%= b.author %></td>
+                  <td><%= b.genre %></td>
+                  <td><%= b.year %></td>
+                  <td><strong><%= b.quantity %></strong></td>
+                  <td>
+                    <div class="actions-cell">
+                      <a href="/books/<%= b.code %>" class="btn btn-ghost btn-sm">Chi tiết</a>
+                      <a href="/books/<%= b.code %>/edit" class="btn btn-ghost btn-sm">Sửa</a>
+                      <form action="/books/<%= b.code %>/delete" method="POST" onsubmit="return confirm('Xóa sách <%= b.title %>?');">
+                        <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
