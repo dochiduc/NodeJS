@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | MVC Book Library</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0c0e13;
+      color: #f3f4f6;
+      padding: 28px 16px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .panel {
+      background: #141821;
+      border: 1px solid #283044;
+      border-radius: 14px;
+      padding: 26px;
+    }
+    h1 { font-size: 1.45rem; color: #fff; margin-bottom: 18px; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #283044;
+    }
+    .row:last-child { border-bottom: none; }
+    .label { color: #9ca3af; }
+    .val { font-weight: 600; color: #fff; text-align: right; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .btn {
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-primary { background: #e11d48; color: #fff; }
+    .btn-ghost { background: #1b202d; color: #e5e7eb; border: 1px solid #283044; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <h1><%= book.title %></h1>
+      <div class="row"><span class="label">Mã sách</span><span class="val"><%= book.code %></span></div>
+      <div class="row"><span class="label">Tên sách</span><span class="val"><%= book.title %></span></div>
+      <div class="row"><span class="label">Tác giả</span><span class="val"><%= book.author %></span></div>
+      <div class="row"><span class="label">Thể loại</span><span class="val"><%= book.genre %></span></div>
+      <div class="row"><span class="label">Năm xuất bản</span><span class="val"><%= book.year %></span></div>
+      <div class="row"><span class="label">Số lượng</span><span class="val"><%= book.quantity %></span></div>
+
+      <div class="actions">
+        <a href="/books" class="btn btn-ghost">← Danh sách sách</a>
+        <a href="/books/<%= book.code %>/edit" class="btn btn-primary">Sửa thông tin</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
